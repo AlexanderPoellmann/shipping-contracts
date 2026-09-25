@@ -1,0 +1,57 @@
+{
+    "name": "alexanderpoellmann/shipping-contracts",
+    "description": "Small carrier-neutral shipping contracts and value objects for PHP applications.",
+    "type": "library",
+    "keywords": [
+        "shipping",
+        "carrier",
+        "contracts",
+        "laravel"
+    ],
+    "homepage": "https://github.com/alexanderpoellmann/shipping-contracts",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Alexander Manfred Poellmann",
+            "homepage": "https://twitter.com/AMPoellmann",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.29",
+        "pestphp/pest": "^4.0",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "AlexanderPoellmann\\Shipping\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AlexanderPoellmann\\Shipping\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "@php vendor/bin/phpstan analyse --no-progress",
+        "format": "@php vendor/bin/pint",
+        "format:test": "@php vendor/bin/pint --test",
+        "test": "@php vendor/bin/pest",
+        "test:coverage": "@php vendor/bin/pest --coverage --min=100",
+        "check": [
+            "@composer validate --strict",
+            "@format:test",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

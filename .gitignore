@@ -1,0 +1,10 @@
+/.idea/
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpstan.cache/
+/.phpunit.result.cache
+/.pint.cache
+/coverage/
+/phpunit.xml
+/phpstan.neon
