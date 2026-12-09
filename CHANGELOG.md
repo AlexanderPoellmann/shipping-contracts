@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-12-09
 
 - Add: `TrackingNumber::$aliases` for further codes of the same parcel.
 
-## Initial Release - 2026-09-25
+## 0.0.0 - 2026-09-25
 
 - Initial carrier-neutral prototype.
 - Validate required address fields, label sources, and shipment result collections.
