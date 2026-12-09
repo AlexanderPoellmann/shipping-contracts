@@ -62,7 +62,25 @@ DTOs are final, readonly objects. Invalid input throws `InvalidArgumentException
 - Shipments require at least one `Parcel`. Parcel collections and shipment result collections are reindexed as lists and checked for the expected object types.
 - Labels require a URL or document contents. Supplied URLs must not be blank and supplied contents must not be empty. Binary contents are preserved. `withContents()` returns a new label and preserves existing metadata unless replacements are supplied.
 
-Address and tracking values are validated without trimming or normalization. Carrier-specific validation belongs in the adapter. `shippingDate` accepts `DateTimeInterface`; use `DateTimeImmutable` to prevent later changes to a shared date instance.
+Address and tracking number values are validated without trimming or normalization (tracking number aliases are trimmed, see below). Carrier-specific validation belongs in the adapter. `shippingDate` accepts `DateTimeInterface`; use `DateTimeImmutable` to prevent later changes to a shared date instance.
+
+### Tracking number aliases
+
+Some carriers return several codes for one parcel, for example their own parcel number and the code of a partner network that delivers abroad. A `ShipmentResult` still holds exactly one `TrackingNumber` per parcel: `value` is the carrier's primary code and `aliases` hold the other codes of the same parcel.
+
+```php
+use AlexanderPoellmann\Shipping\Data\TrackingNumber;
+
+$number = new TrackingNumber('1042348411302810212306', aliases: ['RR123456785AT']);
+
+$number->aliases;                   // ['RR123456785AT']
+$number->hasAlias('RR123456785AT'); // true
+$number->toArray();                 // ['value' => '1042348411302810212306', 'aliases' => ['RR123456785AT']]
+(string) $number;                   // '1042348411302810212306'
+json_encode($number);               // '"1042348411302810212306"'
+```
+
+Aliases are optional and default to an empty list. Each alias must contain non-whitespace characters; aliases are trimmed, de-duplicated in their original order, and never repeat the value. String and JSON output contain only the value; use `toArray()` when the aliases are needed too.
 
 ## Laravel integration
 

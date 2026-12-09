@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add: `TrackingNumber::$aliases` for further codes of the same parcel.
+
 ## Initial Release - 2026-09-25
 
 - Initial carrier-neutral prototype.

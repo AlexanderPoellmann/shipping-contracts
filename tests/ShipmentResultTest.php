@@ -29,3 +29,13 @@ it('rejects invalid result labels', function (mixed $label): void {
     expect(fn () => new ShipmentResult([], [new Label(contents: '%PDF'), $label]))
         ->toThrow(InvalidArgumentException::class, 'Every shipment label must be an instance of Label.');
 })->with([null, '%PDF', 1, fn () => new stdClass]);
+
+it('keeps tracking numbers with aliases unchanged', function (): void {
+    $first = new TrackingNumber('001', ['RR123456785AT']);
+    $second = new TrackingNumber('002');
+    $result = new ShipmentResult([$first, $second]);
+
+    expect($result->trackingNumbers)->toBe([$first, $second])
+        ->and($result->trackingNumbers[0]->aliases)->toBe(['RR123456785AT'])
+        ->and($result->trackingNumbers[1]->aliases)->toBe([]);
+});
